@@ -2,10 +2,12 @@ services:
   forge:
     build: .
     restart: unless-stopped
-    # Loopback only: Caddy on the host (or a shared Docker network) is the
-    # only thing that should reach the app, over HTTPS. Same layout as Flaps.
+    # Docker bridge gateway only (same trick as Vroom): Caddy runs in a
+    # container on this host, so it reaches Forge via host.docker.internal.
+    # Never bind a public interface. If your Caddy runs on the host instead,
+    # use "127.0.0.1:8792:8792".
     ports:
-      - "127.0.0.1:8792:8792"
+      - "172.17.0.1:8792:8792"
     env_file:
       - path: .env
         required: false

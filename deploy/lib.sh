@@ -7,8 +7,9 @@ die() {
   exit 1
 }
 
-# The published port is fixed to 8792 in docker-compose.yml; only HEALTH_URL overrides it.
-health_url() { printf '%s' "${HEALTH_URL:-http://127.0.0.1:8792/api/health}"; }
+# The published port is fixed to 172.17.0.1:8792 in docker-compose.yml (Docker
+# bridge gateway, as with Vroom); only HEALTH_URL overrides the health endpoint.
+health_url() { printf '%s' "${HEALTH_URL:-http://172.17.0.1:8792/api/health}"; }
 
 # Poll the health endpoint until it answers or HEALTH_TIMEOUT seconds have passed.
 wait_healthy() {

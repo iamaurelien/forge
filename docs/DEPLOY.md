@@ -1,8 +1,8 @@
 # Deployment
 
 Forge uses the same self-hosted process as its sibling projects **Vroom** and **Flaps**:
-one Docker container (Node 24, Next.js standalone output) listening on a **loopback port**
-(`127.0.0.1:8792`) behind an HTTPS reverse proxy (Caddy), configured by a git-ignored
+one Docker container (Node 24, Next.js standalone output) listening on the Docker
+bridge gateway (`172.17.0.1:8792`, reachable only from local containers) behind an HTTPS reverse proxy (Caddy), configured by a git-ignored
 `.env` (mode `600`), updated and rolled back with `deploy/deploy.sh`. There is no
 Cloudflare/Vercel/serverless deployment: the app runs on your own host.
 
@@ -43,16 +43,36 @@ Edit `.env` (every variable is documented in [.env.example](../.env.example)):
 
 ## 3. Reverse proxy (Caddy)
 
-Default layout — the compose file publishes `127.0.0.1:8792` on the host:
+Default layout — Caddy in Docker on the same host (the Vroom setup): Forge binds the
+Docker bridge gateway (`172.17.0.1`, the `docker0` address — confirm with
+`ip -4 addr show docker0`), and Caddy reaches it via `host.docker.internal:8792`
+(the Caddy service needs `extra_hosts: ["host.docker.internal:host-gateway"]`, as in
+the existing telemetry/Vroom Caddy):
 
 ```caddyfile
 forge.example.com {
-	reverse_proxy 127.0.0.1:8792
+	reverse_proxy host.docker.internal:8792
 }
 ```
 
-Reload Caddy after adding the block (`sudo systemctl reload caddy`), keeping any
-existing sites untouched.
+If your Caddy runs on the host instead, keep the compose port on `127.0.0.1:8792` and
+point `reverse_proxy` at `127.0.0.1:8792`. Reload Caddy after adding the block
+(`sudo systemctl reload caddy`, or recreate the Caddy container), keeping any existing
+sites untouched — Vroom's site on the same Caddy keeps working unchanged.
+
+### DuckDNS (dynamic DNS, as used by Vroom)
+
+Vroom is reachable as `<name>.duckdns.org`: the subdomain lives on your DuckDNS
+account and its A record points at this server's public IP, so Caddy can get a
+certificate for it and your phone can reach it from anywhere. Forge gets its own
+subdomain on the same account (for example `forge-<you>.duckdns.org`):
+
+1. On [duckdns.org](https://www.duckdns.org), add the subdomain and set its current
+   public IP (the same IP as your existing DuckDNS name — the server's IP does not
+   change, so no updater script is needed; if the IP ever changes, update the record
+   there or run DuckDNS's one-line update command).
+2. Add the Caddy site block above for that hostname and reload Caddy.
+3. Open `https://<your-forge-subdomain>.duckdns.org`, sign in, install the PWA.
 
 Alternative — Caddy itself in a container: join the proxy's Docker network from a
 `docker-compose.override.yml` and point Caddy at `forge:8792` instead:
@@ -72,7 +92,7 @@ networks:
 ```bash
 docker compose build
 docker compose up -d
-curl -fsS http://127.0.0.1:8792/api/health
+curl -fsS http://172.17.0.1:8792/api/health
 # Expected: {"ok":true,"mode":"neon","authRequired":true}
 ```
 
@@ -108,7 +128,7 @@ does not belong in the public repository.
 
 - `docker compose logs -f forge` — startup errors (missing `DATABASE_URL`, bad env).
 - `502` from Caddy — the container is not on the expected network/port; check
-  `curl -f http://127.0.0.1:8792/api/health` from the host first.
+  `curl -f http://172.17.0.1:8792/api/health` from the host first.
 - Health endpoint reports `"mode":"demo"` — `DEMO_MODE=1` is set in `.env`; remove it.
 - Login loops / insecure cookie — behind HTTPS, `COOKIE_SECURE` must be `true`.
 - `deploy.sh` says `not main` — it only pulls from `main`; use `--no-pull` to deploy

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Forge deploy, rollback and status (Docker Compose v2) — same process as
-# Vroom/Flaps: self-hosted container on 127.0.0.1:8792 behind Caddy.
+# Vroom/Flaps: self-hosted container on 172.17.0.1:8792 behind Caddy.
 #
 #   deploy/deploy.sh [deploy] [--no-pull]   update from main, build, restart, wait for /api/health
 #   deploy/deploy.sh rollback               run the previous image again (<forge>:previous)
