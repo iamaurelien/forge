@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #121518;
+  --bg-surface: #1a1f24;
+  --bg-elevated: #232a31;
+  --border-subtle: #2a323b;
+  --border-strong: #394450;
+  --ink-primary: #f1f3f5;
+  --ink-secondary: #c5ced6;
+  --ink-muted: #8e9aa6;
+  --accent-forge: #f59e0b;
+  --accent-forge-hover: #fbbf24;
+  --accent-forge-ink: #121518;
+  --accent-cool: #38bdf8;
+  --danger: #ef4444;
+  --success: #22c55e;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-forge);
+  outline-offset: 2px;
+}
+
+/* Remove default number input spin buttons for cleaner mobile steppers */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

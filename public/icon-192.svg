@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <title>Forge</title>
+  <rect width="192" height="192" rx="42" fill="#121518"/>
+  <rect x="14" y="14" width="164" height="164" rx="30" fill="none" stroke="#2A323B" stroke-width="3"/>
+  <path d="M52 54h88v22H76v18h50v22H76v32H52V54z" fill="#F1F3F5"/>
+  <rect x="114" y="122" width="26" height="26" rx="6" fill="#F59E0B"/>
+</svg>
