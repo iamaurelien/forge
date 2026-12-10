@@ -31,7 +31,6 @@
   "include": [
     "next-env.d.ts",
     "next.config.ts",
-    "open-next.config.ts",
     "src/**/*.ts",
     "src/**/*.tsx",
     "test/**/*.ts",
@@ -40,8 +39,6 @@
   ],
   "exclude": [
     "node_modules",
-    ".next",
-    ".open-next",
-    ".wrangler"
+    ".next"
   ]
 }

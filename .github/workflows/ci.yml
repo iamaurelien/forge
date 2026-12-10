@@ -22,3 +22,22 @@ jobs:
       - run: npm run build
         env:
           DEMO_MODE: "1"
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (same Docker process as Vroom/Flaps)
+        run: docker build -t forge:ci .
+      - name: Run image and check health endpoint
+        run: |
+          docker run -d --name forge-ci -p 8792:8792 -e DEMO_MODE=1 forge:ci
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8792/api/health; then exit 0; fi
+            sleep 2
+          done
+          docker logs forge-ci
+          exit 1
+      - if: always()
+        run: docker rm -f forge-ci || true

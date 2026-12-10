@@ -15,10 +15,7 @@
     "format": "biome format --write .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest",
-    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.0",
@@ -30,14 +27,12 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.0.0",
-    "@opennextjs/cloudflare": "^1.20.20",
     "@tailwindcss/postcss": "^4.1.0",
     "@types/node": "^22.15.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.8.3",
-    "vitest": "^3.1.4",
-    "wrangler": "^4.173.0"
+    "vitest": "^3.1.4"
   }
 }

@@ -12,7 +12,7 @@ Include enough detail to reproduce the issue. Do not attach production database 
 
 In scope: the Forge web application, Next.js API route handlers, single-user passcode authentication and cookie signing, security headers, service worker caching boundaries, and documented deployment defaults.
 
-Out of scope: Neon and Vercel platform security; leaked database credentials or app passwords on a deployment you control (rotate them immediately); physical access to an unlocked device already signed in.
+Out of scope: Neon platform security; leaked database credentials or app passwords on a deployment you control (rotate them immediately); physical access to an unlocked device already signed in.
 
 ## Security architecture summary
 

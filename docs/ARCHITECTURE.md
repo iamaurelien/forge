@@ -1,6 +1,6 @@
 # Architecture
 
-Forge is a single-user, mobile-first Progressive Web App for personal home workout tracking. It keeps the runtime and data model intentionally small so a single person can host it cheaply on serverless infrastructure (Vercel + Neon Postgres) without sacrificing privacy or speed.
+Forge is a single-user, mobile-first Progressive Web App for personal home workout tracking. It keeps the runtime and data model intentionally small so a single person can host it cheaply on their own machine (Docker + Caddy, the same process as Vroom and Flaps, backed by Neon Postgres) without sacrificing privacy or speed.
 
 ## 1. High-level layout
 
@@ -48,7 +48,7 @@ Setting `DEMO_MODE=1` (via `npm run dev:mock` or environment variables) switches
 
 ### Attack surface
 
-- Publicly reachable HTTPS deployment (for example on Vercel) holding personal health/fitness logs.
+- Publicly reachable HTTPS deployment (behind Caddy) holding personal health/fitness logs.
 - Potential unauthorized read/write access to `/api/workouts` and `/api/stats`, brute-force password guessing, XSS/clickjacking, and stale caching of private data in intermediaries or the PWA service worker.
 
 ### Mitigations

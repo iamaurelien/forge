@@ -51,16 +51,17 @@ npm run dev
 
 ## Scripts
 
-| Script              | Role                                                               |
-| ------------------- | ------------------------------------------------------------------ |
-| `npm run dev`       | Start Next.js in development mode against `DATABASE_URL`           |
-| `npm run dev:mock`  | Start Next.js in demo mode (`DEMO_MODE=1`) with synthetic fixtures |
-| `npm run build`     | Production Next.js build                                           |
-| `npm start`         | Start the compiled production server                               |
-| `npm test`          | Run Vitest unit/API tests and service-worker safety checks         |
-| `npm run typecheck` | Run TypeScript (`tsc --noEmit`)                                    |
-| `npm run lint`      | Run Biome checks (`biome check .`)                                 |
-| `npm run format`    | Format code with Biome                                             |
+| Script                 | Role                                                                  |
+| ---------------------- | --------------------------------------------------------------------- |
+| `npm run dev`          | Start Next.js in development mode against `DATABASE_URL`              |
+| `npm run dev:mock`     | Start Next.js in demo mode (`DEMO_MODE=1`) with synthetic fixtures    |
+| `npm run build`        | Production Next.js build                                              |
+| `npm start`            | Start the compiled production server                                  |
+| `npm test`             | Run Vitest unit/API tests and service-worker safety checks            |
+| `npm run typecheck`    | Run TypeScript (`tsc --noEmit`)                                       |
+| `npm run lint`         | Run Biome checks (`biome check .`)                                    |
+| `docker compose up -d` | Run production Forge in Docker (see [docs/DEPLOY.md](docs/DEPLOY.md)) |
+| `npm run format`       | Format code with Biome                                                |
 
 ## Configuration
 
@@ -83,7 +84,7 @@ Copy [`.env.example`](.env.example). Key variables:
 ## Documentation
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — system design, data model, and threat model
-- [docs/DEPLOY.md](docs/DEPLOY.md) — deploying to Vercel with Neon Postgres
+- [docs/DEPLOY.md](docs/DEPLOY.md) — deploying with Docker + Caddy (same process as Vroom/Flaps) on Neon Postgres
 - [CHANGELOG.md](CHANGELOG.md)
 - [CONTRIBUTING.md](CONTRIBUTING.md)
 - [SECURITY.md](SECURITY.md)

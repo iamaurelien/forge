@@ -26,6 +26,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Self-hosted Docker image (same process as Vroom/Flaps): emit the
+  // standalone Node server bundle copied by the Dockerfile runtime stage.
+  output: 'standalone',
   poweredByHeader: false,
   async headers() {
     return [

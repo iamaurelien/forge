@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Deployment aligned on the Vroom/Flaps process: self-hosted Docker container (Next.js standalone, `127.0.0.1:8792`) behind Caddy, with `deploy/deploy.sh` update/rollback/status. The Cloudflare Workers/OpenNext and Vercel paths were removed; no Cloudflare login is needed.
+
 ## [0.1.0] - 2026-12-10
 
 ### Added
